@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Veyron.gpt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0e0e0e;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 95%;
+  max-width: 700px;
+  background: #151515;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h1 {
+  text-align: center;
+  color: #00c3ff;
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #0e0e0e;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px;
+  resize: none;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#00c3ff,#0077ff);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.response {
+  margin-top: 15px;
+  background: #0e0e0e;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 80px;
+  border: 1px solid #333;
+  white-space: pre-wrap;
+}
+
+.loading {
+  opacity: 0.6;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Veyron.gpt</h1>
+
+  <textarea id="prompt" placeholder="Digite seu prompt aqui..."></textarea>
+
+  <button onclick="enviar()">Enviar</button>
+
+  <div id="response" class="response"></div>
+</div>
+
+<script>
+async function enviar() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const responseDiv = document.getElementById("response");
+
+  if (!prompt) {
+    responseDiv.innerText = "Digite um prompt.";
+    return;
+  }
+
+  responseDiv.innerText = "Pensando...";
+  responseDiv.classList.add("loading");
+
+  try {
+    const res = await fetch(
+      "https://api-vetrex.x10.network/api/wormgpt_ai.php?text=" + encodeURIComponent(prompt)
+    );
+
+    const text = await res.text();
+
+    responseDiv.classList.remove("loading");
+    responseDiv.innerText = text || "Sem resposta da IA.";
+
+  } catch (err) {
+    responseDiv.classList.remove("loading");
+    responseDiv.innerText = "Erro ao conectar com a IA.";
+  }
+}
+</script>
+</body>
+  </html>
